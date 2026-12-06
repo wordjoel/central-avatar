@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "engine": "kokoro",
+    "voice": "ef_dora",
+    "license": "Apache-2.0 (pesos)",
+    "phrases": 1,
+    "audio_total_s": 4.267,
+    "wall_total_ms": 4412.2,
+    "rtf_mean": 1.034,
+    "wall_ms_mean": 4412.2,
+    "sample_rate": 24000,
+    "measured_at": "2026-12-06T19:39:28Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "/tmp/tts/models/kokoro-v1.0.onnx",
+    "streaming": "não exposto pela API usada",
+    "speed": 1.0
+  },
+  "results": [
+    {
+      "phrase": "p09_espanhol",
+      "lang": "es-ES",
+      "chars": 74,
+      "wall_ms": 4412.2,
+      "audio_s": 4.267,
+      "rtf": 1.034,
+      "chars_per_s": 16.8,
+      "sample_rate": 24000,
+      "peak": 0.7631,
+      "file": "artifacts/voice-benchmark/kokoro/ef_dora/p09_espanhol.wav",
+      "notes": ""
+    }
+  ]
+}

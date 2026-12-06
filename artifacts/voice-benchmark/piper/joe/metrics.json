@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "engine": "piper",
+    "voice": "joe",
+    "license": "CC0-1.0",
+    "phrases": 1,
+    "audio_total_s": 3.715,
+    "wall_total_ms": 366.2,
+    "rtf_mean": 0.099,
+    "wall_ms_mean": 366.2,
+    "sample_rate": 22050,
+    "measured_at": "2026-12-06T19:31:37Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "/tmp/tts/models/en_US-joe-medium.onnx",
+    "first_chunk_ms_mean": 73.9,
+    "streaming": "blocos (latência do primeiro bloco medida)"
+  },
+  "results": [
+    {
+      "phrase": "p08_ingles",
+      "lang": "en-US",
+      "chars": 63,
+      "wall_ms": 366.2,
+      "audio_s": 3.715,
+      "rtf": 0.099,
+      "chars_per_s": 172.0,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/joe/p08_ingles.wav",
+      "notes": "",
+      "first_chunk_ms": 73.9
+    }
+  ]
+}

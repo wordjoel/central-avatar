@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "engine": "kokoro",
+    "voice": "pm_alex",
+    "license": "Apache-2.0 (pesos)",
+    "phrases": 7,
+    "audio_total_s": 37.398,
+    "wall_total_ms": 29015.4,
+    "rtf_mean": 0.776,
+    "wall_ms_mean": 4145.1,
+    "sample_rate": 24000,
+    "measured_at": "2026-12-06T19:33:42Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "/tmp/tts/models/kokoro-v1.0.onnx",
+    "streaming": "não exposto pela API usada",
+    "speed": 1.0
+  },
+  "results": [
+    {
+      "phrase": "p01_acolhimento",
+      "lang": "pt-BR",
+      "chars": 86,
+      "wall_ms": 4180.4,
+      "audio_s": 5.099,
+      "rtf": 0.82,
+      "chars_per_s": 20.6,
+      "sample_rate": 24000,
+      "peak": 0.6486,
+      "file": "artifacts/voice-benchmark/kokoro/pm_alex/p01_acolhimento.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p02_duvida",
+      "lang": "pt-BR",
+      "chars": 84,
+      "wall_ms": 4200.9,
+      "audio_s": 5.291,
+      "rtf": 0.794,
+      "chars_per_s": 20.0,
+      "sample_rate": 24000,
+      "peak": 0.5801,
+      "file": "artifacts/voice-benchmark/kokoro/pm_alex/p02_duvida.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p03_pausa_contextual",
+      "lang": "pt-BR",
+      "chars": 87,
+      "wall_ms": 4018.6,
+      "audio_s": 5.056,
+      "rtf": 0.795,
+      "chars_per_s": 21.6,
+      "sample_rate": 24000,
+      "peak": 0.6883,
+      "file": "artifacts/voice-benchmark/kokoro/pm_alex/p03_pausa_contextual.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p04_entusiasmo",
+      "lang": "pt-BR",
+      "chars": 88,
+      "wall_ms": 3870.8,
+      "audio_s": 5.269,
+      "rtf": 0.735,
+      "chars_per_s": 22.7,
+      "sample_rate": 24000,
+      "peak": 0.7678,
+      "file": "artifacts/voice-benchmark/kokoro/pm_alex/p04_entusiasmo.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p05_despedida",
+      "lang": "pt-BR",
+      "chars": 84,
+      "wall_ms": 3816.7,
+      "audio_s": 5.099,
+      "rtf": 0.749,
+      "chars_per_s": 22.0,
+      "sample_rate": 24000,
+      "peak": 0.6279,
+      "file": "artifacts/voice-benchmark/kokoro/pm_alex/p05_despedida.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p06_farmacia",
+      "lang": "pt-BR",
+      "chars": 91,
+      "wall_ms": 4229.1,
+      "audio_s": 5.568,
+      "rtf": 0.76,
+      "chars_per_s": 21.5,
+      "sample_rate": 24000,
+      "peak": 0.5957,
+      "file": "artifacts/voice-benchmark/kokoro/pm_alex/p06_farmacia.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p07_shopping",
+      "lang": "pt-BR",
+      "chars": 101,
+      "wall_ms": 4698.9,
+      "audio_s": 6.016,
+      "rtf": 0.781,
+      "chars_per_s": 21.5,
+      "sample_rate": 24000,
+      "peak": 0.6413,
+      "file": "artifacts/voice-benchmark/kokoro/pm_alex/p07_shopping.wav",
+      "notes": ""
+    }
+  ]
+}

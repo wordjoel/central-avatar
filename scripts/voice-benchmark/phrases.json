@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "notes": "Roteiro fixo do benchmark de vozes da Central ON Avatar. Mesmas frases para todos os motores, para comparação justa de naturalidade, pronúncia, latência e sincronização labial. Os textos cobrem os perfis pedidos: acolhimento, dúvida, pausa, entusiasmo, despedida e atendimento de balcão.",
+  "phrases": [
+    {
+      "id": "p01_acolhimento",
+      "lang": "pt-BR",
+      "profile": "voz feminina adulta, acolhedora",
+      "text": "Olá! Que bom ter você aqui. Eu sou a Íris, da Central ON. Como posso ajudar você hoje?"
+    },
+    {
+      "id": "p02_duvida",
+      "lang": "pt-BR",
+      "profile": "dúvida com pausa curta",
+      "text": "Hmm... deixa eu confirmar uma coisa antes de responder. Você prefere manhã ou tarde?"
+    },
+    {
+      "id": "p03_pausa_contextual",
+      "lang": "pt-BR",
+      "profile": "pausa contextual",
+      "text": "O exame fica pronto em três dias. ... Na quinta-feira, se tudo correr bem, eu te aviso."
+    },
+    {
+      "id": "p04_entusiasmo",
+      "lang": "pt-BR",
+      "profile": "entusiasmo contido",
+      "text": "Que ótima notícia! Parabéns! Isso muda tudo para melhor, e eu fico muito feliz por você."
+    },
+    {
+      "id": "p05_despedida",
+      "lang": "pt-BR",
+      "profile": "despedida cordial",
+      "text": "Foi um prazer falar com você. Tenha um ótimo dia e conte comigo sempre que precisar."
+    },
+    {
+      "id": "p06_farmacia",
+      "lang": "pt-BR",
+      "profile": "concierge de farmácia",
+      "text": "Boa tarde! Sua receita está pronta na farmácia. Posso separar os itens para retirada agora?"
+    },
+    {
+      "id": "p07_shopping",
+      "lang": "pt-BR",
+      "profile": "atendimento de shopping",
+      "text": "Bem-vindo ao atendimento do shopping. O cinema fica no segundo piso, ao lado da praça de alimentação."
+    },
+    {
+      "id": "p08_ingles",
+      "lang": "en-US",
+      "profile": "multilíngue",
+      "text": "Hello! I am the Central ON assistant. How may I help you today?"
+    },
+    {
+      "id": "p09_espanhol",
+      "lang": "es-ES",
+      "profile": "multilíngue",
+      "text": "Buenas tardes. Soy la asistente de Central ON. ¿En qué puedo ayudarle hoy?"
+    },
+    {
+      "id": "p10_frances",
+      "lang": "fr-FR",
+      "profile": "multilíngue",
+      "text": "Bonjour, je suis l'assistante Central ON. Comment puis-je vous aider aujourd'hui ?"
+    }
+  ]
+}

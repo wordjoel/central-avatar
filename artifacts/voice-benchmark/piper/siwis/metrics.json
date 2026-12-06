@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "engine": "piper",
+    "voice": "siwis",
+    "license": "CC-BY-4.0",
+    "phrases": 1,
+    "audio_total_s": 4.168,
+    "wall_total_ms": 415.9,
+    "rtf_mean": 0.1,
+    "wall_ms_mean": 415.9,
+    "sample_rate": 22050,
+    "measured_at": "2026-12-06T19:31:39Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "/tmp/tts/models/fr_FR-siwis-medium.onnx",
+    "first_chunk_ms_mean": 262.7,
+    "streaming": "blocos (latência do primeiro bloco medida)"
+  },
+  "results": [
+    {
+      "phrase": "p10_frances",
+      "lang": "fr-FR",
+      "chars": 82,
+      "wall_ms": 415.9,
+      "audio_s": 4.168,
+      "rtf": 0.1,
+      "chars_per_s": 197.2,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/siwis/p10_frances.wav",
+      "notes": "",
+      "first_chunk_ms": 262.7
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "engine": "kokoro",
+    "voice": "ff_siwis",
+    "license": "Apache-2.0 (pesos)",
+    "phrases": 1,
+    "audio_total_s": 4.245,
+    "wall_total_ms": 4397.8,
+    "rtf_mean": 1.036,
+    "wall_ms_mean": 4397.8,
+    "sample_rate": 24000,
+    "measured_at": "2026-12-06T19:39:35Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "/tmp/tts/models/kokoro-v1.0.onnx",
+    "streaming": "não exposto pela API usada",
+    "speed": 1.0
+  },
+  "results": [
+    {
+      "phrase": "p10_frances",
+      "lang": "fr-FR",
+      "chars": 82,
+      "wall_ms": 4397.8,
+      "audio_s": 4.245,
+      "rtf": 1.036,
+      "chars_per_s": 18.6,
+      "sample_rate": 24000,
+      "peak": 0.8384,
+      "file": "artifacts/voice-benchmark/kokoro/ff_siwis/p10_frances.wav",
+      "notes": ""
+    }
+  ]
+}

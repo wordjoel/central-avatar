@@ -1,0 +1,90 @@
+import type {
+  AvatarConfig,
+  ChatRequest,
+  ChatResponse,
+  ConversationRecord,
+  LanguageInfo,
+  PipelineOverview,
+  ProviderStatus,
+  RendererOverview,
+  RuntimeInfo,
+} from '@shared/types';
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: string;
+
+  constructor(message: string, status: number, code = 'request_failed') {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+      ...init,
+    });
+  } catch {
+    throw new ApiError('Não foi possível falar com o servidor da plataforma.', 0, 'network_error');
+  }
+
+  if (response.status === 204) return undefined as T;
+
+  const text = await response.text();
+  const payload = text ? (JSON.parse(text) as unknown) : null;
+
+  if (!response.ok) {
+    const errorBody = (payload as { error?: { code?: string; message?: string } } | null)?.error;
+    throw new ApiError(
+      errorBody?.message ?? `Falha na requisição (HTTP ${response.status}).`,
+      response.status,
+      errorBody?.code ?? 'request_failed',
+    );
+  }
+
+  return payload as T;
+}
+
+export const api = {
+  runtime: () => request<RuntimeInfo>('/runtime'),
+  provider: () => request<ProviderStatus>('/provider'),
+  languages: () => request<{ languages: LanguageInfo[]; default: string }>('/languages'),
+  renderers: () => request<RendererOverview>('/renderers'),
+  pipeline: () => request<PipelineOverview>('/pipeline'),
+
+  avatars: {
+    list: () => request<{ avatars: AvatarConfig[] }>('/avatars').then((data) => data.avatars),
+    create: (avatar: Partial<AvatarConfig>) =>
+      request<AvatarConfig>('/avatars', { method: 'POST', body: JSON.stringify(avatar) }),
+    update: (avatar: AvatarConfig) =>
+      request<AvatarConfig>(`/avatars/${avatar.id}`, { method: 'PUT', body: JSON.stringify(avatar) }),
+    remove: (id: string) => request<void>(`/avatars/${id}`, { method: 'DELETE' }),
+  },
+
+  chat: (payload: ChatRequest) =>
+    request<ChatResponse>('/chat', { method: 'POST', body: JSON.stringify(payload) }),
+
+  conversations: {
+    list: () =>
+      request<{ conversations: Array<ConversationRecord & { messageCount: number }> }>('/conversations').then(
+        (data) => data.conversations,
+      ),
+    get: (id: string) => request<ConversationRecord>(`/conversations/${id}`),
+    remove: (id: string) => request<void>(`/conversations/${id}`, { method: 'DELETE' }),
+  },
+
+  admin: {
+    overview: (token: string) =>
+      request<Record<string, unknown>>('/admin/overview', { headers: { 'x-admin-token': token } }),
+    clearConversations: (token: string) =>
+      request<{ removed: number }>('/admin/conversations', {
+        method: 'DELETE',
+        headers: { 'x-admin-token': token },
+      }),
+  },
+};

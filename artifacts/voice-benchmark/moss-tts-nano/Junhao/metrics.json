@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "engine": "moss-tts-nano",
+    "voice": "Junhao",
+    "license": "Apache-2.0",
+    "phrases": 7,
+    "audio_total_s": 69.28,
+    "wall_total_ms": 115722.1,
+    "rtf_mean": 1.668,
+    "wall_ms_mean": 16531.7,
+    "sample_rate": 48000,
+    "measured_at": "2026-12-06T19:53:05Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "MOSS-TTS-Nano-100M ONNX",
+    "streaming": "decodificação em streaming habilitada no runtime",
+    "threads": 2,
+    "reference_audio": null
+  },
+  "results": [
+    {
+      "phrase": "p01_acolhimento",
+      "lang": "pt-BR",
+      "chars": 86,
+      "wall_ms": 15047.9,
+      "audio_s": 8.64,
+      "rtf": 1.742,
+      "chars_per_s": 5.7,
+      "sample_rate": 48000,
+      "peak": 1.2421,
+      "file": "artifacts/voice-benchmark/moss-tts-nano/Junhao/p01_acolhimento.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p02_duvida",
+      "lang": "pt-BR",
+      "chars": 84,
+      "wall_ms": 23420.5,
+      "audio_s": 13.6,
+      "rtf": 1.722,
+      "chars_per_s": 3.6,
+      "sample_rate": 48000,
+      "peak": 1.0777,
+      "file": "artifacts/voice-benchmark/moss-tts-nano/Junhao/p02_duvida.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p03_pausa_contextual",
+      "lang": "pt-BR",
+      "chars": 87,
+      "wall_ms": 13401.3,
+      "audio_s": 8.4,
+      "rtf": 1.595,
+      "chars_per_s": 6.5,
+      "sample_rate": 48000,
+      "peak": 1.0387,
+      "file": "artifacts/voice-benchmark/moss-tts-nano/Junhao/p03_pausa_contextual.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p04_entusiasmo",
+      "lang": "pt-BR",
+      "chars": 88,
+      "wall_ms": 17339.4,
+      "audio_s": 10.8,
+      "rtf": 1.605,
+      "chars_per_s": 5.1,
+      "sample_rate": 48000,
+      "peak": 1.2485,
+      "file": "artifacts/voice-benchmark/moss-tts-nano/Junhao/p04_entusiasmo.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p05_despedida",
+      "lang": "pt-BR",
+      "chars": 84,
+      "wall_ms": 16921.4,
+      "audio_s": 10.24,
+      "rtf": 1.652,
+      "chars_per_s": 5.0,
+      "sample_rate": 48000,
+      "peak": 1.1161,
+      "file": "artifacts/voice-benchmark/moss-tts-nano/Junhao/p05_despedida.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p06_farmacia",
+      "lang": "pt-BR",
+      "chars": 91,
+      "wall_ms": 15028.5,
+      "audio_s": 9.04,
+      "rtf": 1.662,
+      "chars_per_s": 6.1,
+      "sample_rate": 48000,
+      "peak": 1.0793,
+      "file": "artifacts/voice-benchmark/moss-tts-nano/Junhao/p06_farmacia.wav",
+      "notes": ""
+    },
+    {
+      "phrase": "p07_shopping",
+      "lang": "pt-BR",
+      "chars": 101,
+      "wall_ms": 14563.1,
+      "audio_s": 8.56,
+      "rtf": 1.701,
+      "chars_per_s": 6.9,
+      "sample_rate": 48000,
+      "peak": 1.311,
+      "file": "artifacts/voice-benchmark/moss-tts-nano/Junhao/p07_shopping.wav",
+      "notes": ""
+    }
+  ]
+}

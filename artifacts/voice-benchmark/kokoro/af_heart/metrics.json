@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "engine": "kokoro",
+    "voice": "af_heart",
+    "license": "Apache-2.0 (pesos)",
+    "phrases": 1,
+    "audio_total_s": 3.648,
+    "wall_total_ms": 3735.3,
+    "rtf_mean": 1.024,
+    "wall_ms_mean": 3735.3,
+    "sample_rate": 24000,
+    "measured_at": "2026-12-06T19:39:22Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "/tmp/tts/models/kokoro-v1.0.onnx",
+    "streaming": "não exposto pela API usada",
+    "speed": 1.0
+  },
+  "results": [
+    {
+      "phrase": "p08_ingles",
+      "lang": "en-US",
+      "chars": 63,
+      "wall_ms": 3735.3,
+      "audio_s": 3.648,
+      "rtf": 1.024,
+      "chars_per_s": 16.9,
+      "sample_rate": 24000,
+      "peak": 0.4577,
+      "file": "artifacts/voice-benchmark/kokoro/af_heart/p08_ingles.wav",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "summary": {
+    "engine": "piper",
+    "voice": "faber",
+    "license": "CC0-1.0",
+    "phrases": 7,
+    "audio_total_s": 35.12,
+    "wall_total_ms": 3452.2,
+    "rtf_mean": 0.098,
+    "wall_ms_mean": 493.2,
+    "sample_rate": 22050,
+    "measured_at": "2026-12-06T19:30:19Z",
+    "host": {
+      "cpus": 2
+    },
+    "model": "/tmp/tts/models/pt_BR-faber-medium.onnx",
+    "first_chunk_ms_mean": 161.1,
+    "streaming": "blocos (latência do primeiro bloco medida)"
+  },
+  "results": [
+    {
+      "phrase": "p01_acolhimento",
+      "lang": "pt-BR",
+      "chars": 86,
+      "wall_ms": 561.0,
+      "audio_s": 5.341,
+      "rtf": 0.105,
+      "chars_per_s": 153.3,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/faber/p01_acolhimento.wav",
+      "notes": "",
+      "first_chunk_ms": 85.8
+    },
+    {
+      "phrase": "p02_duvida",
+      "lang": "pt-BR",
+      "chars": 84,
+      "wall_ms": 465.6,
+      "audio_s": 4.876,
+      "rtf": 0.095,
+      "chars_per_s": 180.4,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/faber/p02_duvida.wav",
+      "notes": "",
+      "first_chunk_ms": 327.0
+    },
+    {
+      "phrase": "p03_pausa_contextual",
+      "lang": "pt-BR",
+      "chars": 87,
+      "wall_ms": 503.3,
+      "audio_s": 4.888,
+      "rtf": 0.103,
+      "chars_per_s": 172.8,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/faber/p03_pausa_contextual.wav",
+      "notes": "",
+      "first_chunk_ms": 187.8
+    },
+    {
+      "phrase": "p04_entusiasmo",
+      "lang": "pt-BR",
+      "chars": 88,
+      "wall_ms": 528.5,
+      "audio_s": 5.224,
+      "rtf": 0.101,
+      "chars_per_s": 166.5,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/faber/p04_entusiasmo.wav",
+      "notes": "",
+      "first_chunk_ms": 126.2
+    },
+    {
+      "phrase": "p05_despedida",
+      "lang": "pt-BR",
+      "chars": 84,
+      "wall_ms": 436.7,
+      "audio_s": 4.574,
+      "rtf": 0.095,
+      "chars_per_s": 192.3,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/faber/p05_despedida.wav",
+      "notes": "",
+      "first_chunk_ms": 152.7
+    },
+    {
+      "phrase": "p06_farmacia",
+      "lang": "pt-BR",
+      "chars": 91,
+      "wall_ms": 449.6,
+      "audio_s": 4.923,
+      "rtf": 0.091,
+      "chars_per_s": 202.4,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/faber/p06_farmacia.wav",
+      "notes": "",
+      "first_chunk_ms": 74.9
+    },
+    {
+      "phrase": "p07_shopping",
+      "lang": "pt-BR",
+      "chars": 101,
+      "wall_ms": 507.5,
+      "audio_s": 5.294,
+      "rtf": 0.096,
+      "chars_per_s": 199.0,
+      "sample_rate": 22050,
+      "peak": 1.0,
+      "file": "artifacts/voice-benchmark/piper/faber/p07_shopping.wav",
+      "notes": "",
+      "first_chunk_ms": 173.4
+    }
+  ]
+}
