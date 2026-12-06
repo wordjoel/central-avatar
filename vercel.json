@@ -1,0 +1,29 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "vite",
+  "regions": ["sa-east-1"],
+  "functions": {
+    "api/index.ts": {
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.ts"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/dist/$1"
+    }
+  ],
+  "outputDirectory": "dist",
+  "env": {
+    "DATA_DIR": "/tmp/data",
+    "CORS_ORIGIN": "*",
+    "HERMES_MODE": "local",
+    "AVATAR_RENDERER": "client-warp"
+  }
+}
