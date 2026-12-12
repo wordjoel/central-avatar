@@ -8,7 +8,7 @@ import type {
   ProviderStatus,
   RendererOverview,
   RuntimeInfo,
-} from '@shared/types';
+} from '@contracts/index';
 
 export class ApiError extends Error {
   readonly status: number;

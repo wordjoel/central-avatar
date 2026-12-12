@@ -18,6 +18,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@shared': `${rootDir}shared`,
+      '@contracts': `${rootDir}packages/api-contracts/src`,
     },
   },
   build: {

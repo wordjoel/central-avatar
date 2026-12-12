@@ -14,9 +14,10 @@
     "isolatedModules": true,
     "baseUrl": ".",
     "paths": {
-      "@shared/*": ["shared/*"]
+      "@shared/*": ["shared/*"],
+      "@contracts/*": ["packages/api-contracts/src/*"]
     },
     "types": ["node"]
   },
-  "include": ["server/src", "shared", "tests"]
+  "include": ["server/src", "shared", "packages/api-contracts/src", "api", "tests"]
 }

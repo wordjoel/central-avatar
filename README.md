@@ -85,6 +85,21 @@ npm run build   # typecheck + build da interface em dist/
 npm start       # API + interface em http://localhost:8787
 ```
 
+### Docker (Fase 2)
+
+```bash
+cp .env.example .env   # ajuste portas/credenciais se necessário
+docker compose up --build
+```
+
+Sobe **web** (Vite, http://localhost:3000, com proxy `/api`), **api** (Express,
+http://localhost:3001 — mesma porta servindo a interface compilada), **db**
+(PostgreSQL 15) e **redis** (Redis 7). A persistência atual da aplicação é o
+JSON em `DATA_DIR` (volume `api-data`); PostgreSQL/Redis já ficam
+provisionados para os serviços de IA da Fase 3. Para encerrar:
+`docker compose down` (adicione `-v` para apagar os volumes). Sem Docker,
+nada muda: `npm run dev` continua sendo o caminho local padrão.
+
 ### Variáveis de ambiente
 
 | Variável | Padrão | Função |
@@ -117,7 +132,8 @@ gravar hostnames temporários de preview no repositório.
 | `npm run build` | typecheck completo + build de produção |
 | `npm start` | serve `dist/` + API na mesma porta |
 | `npm run typecheck` | TypeScript estrito (web e servidor) |
-| `npm test` | 77 testes automatizados (Vitest) |
+| `npm test` | 84 testes automatizados (Vitest) |
+| `npm run verify-assets` | valida MD5 dos 9 retratos calibrados (`scripts/assets-manifest.json`) |
 
 ---
 

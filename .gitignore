@@ -8,5 +8,6 @@ data/
 .DS_Store
 .vite/
 coverage/
+server.out
 
 .vercel

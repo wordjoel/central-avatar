@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { Router, type NextFunction, type Request, type Response } from 'express';
-import { LANGUAGES, type ChatMessage, type ChatRequest, type ChatResponse, type RuntimeInfo } from '../../shared/types';
+import { LANGUAGES, type ChatMessage, type ChatRequest, type ChatResponse, type RuntimeInfo } from '../../packages/api-contracts/src/index';
 import { normalizeAvatarInput } from './avatar-schema';
 import { config } from './config';
 import { buildContext } from './memory';

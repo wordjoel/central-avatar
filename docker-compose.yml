@@ -1,0 +1,93 @@
+# Central ON Avatar — ambiente de desenvolvimento (Fase 2)
+#
+#   docker compose up --build
+#
+# Sobe: web (Vite :3000) → api (Express :3001) + PostgreSQL 15 + Redis 7.
+# Persistência atual da aplicação: JSON em DATA_DIR (volume `api-data`).
+# PostgreSQL/Redis já provisionados para a Fase 3 (serviços de IA e filas);
+# a aplicação ainda não depende deles para funcionar.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      # Vite (web/) faz proxy de /api para a API interna do compose.
+      API_PROXY_TARGET: http://api:3001
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      # Código montado para HMR em desenvolvimento.
+      - .:/app
+      - web-node-modules:/app/node_modules
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${API_PORT:-3001}:3001"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: "3001"
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-60}
+      HERMES_MODE: ${HERMES_MODE:-auto}
+      HERMES_BASE_URL: ${HERMES_BASE_URL:-}
+      HERMES_CHAT_PATH: ${HERMES_CHAT_PATH:-/v1/chat}
+      HERMES_API_KEY: ${HERMES_API_KEY:-}
+      HERMES_MODEL: ${HERMES_MODEL:-}
+      HERMES_TIMEOUT_MS: ${HERMES_TIMEOUT_MS:-20000}
+      AVATAR_RENDERER: ${AVATAR_RENDERER:-client-warp}
+      AVATAR_RENDERER_URL: ${AVATAR_RENDERER_URL:-}
+      DATABASE_URL: postgres://${POSTGRES_USER:-centralon}:${POSTGRES_PASSWORD:-centralon}@db:5432/${POSTGRES_DB:-centralon}
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - api-data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-centralon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-centralon}
+      POSTGRES_DB: ${POSTGRES_DB:-centralon}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-centralon} -d ${POSTGRES_DB:-centralon}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  api-data:
+  pgdata:
+  redisdata:
+  web-node-modules:

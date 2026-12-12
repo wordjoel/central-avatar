@@ -1,0 +1,14 @@
+# Central ON Avatar — frontend em desenvolvimento (Vite + HMR)
+# O proxy /api aponta para o serviço `api` do compose (API_PROXY_TARGET).
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev:web"]

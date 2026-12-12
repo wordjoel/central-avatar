@@ -1,0 +1,13 @@
+{
+  "assets": [
+    { "preset": "kenji", "variant": "base", "path": "web/public/portraits/clinical.jpg", "md5": "48e0fb5591fe989c9af6dda8d161a65d" },
+    { "preset": "kenji", "variant": "open", "path": "web/public/portraits/clinical-open.jpg", "md5": "4aae8b497fd5e934bb1f288fdab34765" },
+    { "preset": "kenji", "variant": "closed", "path": "web/public/portraits/clinical-closed.jpg", "md5": "6161ceb4e5f79e61c0a4b5d965c166a5" },
+    { "preset": "iris", "variant": "base", "path": "web/public/portraits/copper.jpg", "md5": "d44860a9c883a835182c4c42a3ab0594" },
+    { "preset": "iris", "variant": "open", "path": "web/public/portraits/copper-open.jpg", "md5": "b13ca7abfe749ff8856b35aa8e66429b" },
+    { "preset": "iris", "variant": "closed", "path": "web/public/portraits/copper-closed.jpg", "md5": "aadfe1495da83596b9b13283c22d0d77" },
+    { "preset": "naia", "variant": "base", "path": "web/public/portraits/noir.jpg", "md5": "0617f1d2a024c972d1dfcfa33baf78d0" },
+    { "preset": "naia", "variant": "open", "path": "web/public/portraits/noir-open.jpg", "md5": "4ad693c90707b1eb5dba47776e853f15" },
+    { "preset": "naia", "variant": "closed", "path": "web/public/portraits/noir-closed.jpg", "md5": "9e8e8a34bbb9891caeea7871382bb118" }
+  ]
+}
