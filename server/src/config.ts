@@ -41,6 +41,17 @@ export const config = {
     id: str('AVATAR_RENDERER', 'client-warp') || 'client-warp',
     remoteUrl: str('AVATAR_RENDERER_URL').replace(/\/+$/, ''),
   },
+  /** Fase 3 — serviços de IA. Vazios = provedores desligados (estado honesto). */
+  ai: {
+    redisUrl: str('REDIS_URL'),
+    generationProvider: str('GENERATION_PROVIDER'),
+    generationServiceUrl: str('GENERATION_SERVICE_URL'),
+    animationProvider: str('ANIMATION_PROVIDER'),
+    animationServiceUrl: str('ANIMATION_SERVICE_URL'),
+    ocrProvider: str('OCR_PROVIDER'),
+    ocrServiceUrl: str('OCR_SERVICE_URL'),
+    useGpu: str('USE_GPU', 'false').toLowerCase() === 'true',
+  },
   app: {
     name: 'Central ON Avatar',
     version: '0.1.0',

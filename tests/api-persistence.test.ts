@@ -7,7 +7,7 @@
  * 2) no registro individual (GET /api/avatars/:id),
  * 3) persistido em disco (store.json) — sobrevive a reload/restart do processo.
  */
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
@@ -64,6 +64,24 @@ describe('persistência CRUD (backend unificado)', () => {
       avatars: Array<{ id: string; name: string }>;
     };
     expect(onDisk.avatars.some((avatar) => avatar.id === created.body.id && avatar.name === 'Avatar Persistência Fase 2')).toBe(true);
+  });
+
+  it('enxerga escrita externa no store.json (outro processo, ex.: worker de IA)', async () => {
+    // Simula o worker gravando um avatar direto no disco: o cache em memória
+    // da API precisa reler o arquivo quando o mtime muda, senão o avatar
+    // gerado fica invisível até reiniciar a API.
+    const file = path.join(dataDir, 'store.json');
+    const onDisk = JSON.parse(await readFile(file, 'utf8')) as {
+      avatars: Array<Record<string, unknown> & { name: string }>;
+      conversations: unknown[];
+    };
+    const externo = { ...onDisk.avatars[0], id: 'avatar-worker-externo', name: 'Avatar do Worker' };
+    onDisk.avatars.push(externo);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    await writeFile(file, JSON.stringify(onDisk, null, 2), 'utf8');
+
+    const listed = await requestJson<{ avatars: Array<{ id: string; name: string }> }>('GET', '/api/avatars');
+    expect(listed.body.avatars.some((avatar) => avatar.id === 'avatar-worker-externo')).toBe(true);
   });
 
   it('responde 404 para avatar inexistente (contrato de erro único)', async () => {

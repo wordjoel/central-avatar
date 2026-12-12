@@ -58,6 +58,11 @@ export interface AvatarAppearance {
   accessory: Accessory;
   /** Quando presente, o palco usa o motor fotorrealista em vez do rig 3D. */
   portrait: PortraitRef | null;
+  /**
+   * Imagem gerada por IA (Fase 3, services/generation): URL http(s) ou
+   * data URI de imagem. Opcional — avatares sem este campo são os clássicos.
+   */
+  generatedImageUrl?: string | null;
 }
 
 export interface AvatarPersonality {

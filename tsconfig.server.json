@@ -19,5 +19,5 @@
     },
     "types": ["node"]
   },
-  "include": ["server/src", "shared", "packages/api-contracts/src", "api", "tests"]
+  "include": ["server/src", "services", "shared", "packages/api-contracts/src", "api", "tests"]
 }

@@ -50,11 +50,55 @@ services:
       AVATAR_RENDERER_URL: ${AVATAR_RENDERER_URL:-}
       DATABASE_URL: postgres://${POSTGRES_USER:-centralon}:${POSTGRES_PASSWORD:-centralon}@db:5432/${POSTGRES_DB:-centralon}
       REDIS_URL: redis://redis:6379
+      # Fase 3 — provedores de IA (vazio = desligados; mock só para dev/teste)
+      GENERATION_PROVIDER: ${GENERATION_PROVIDER:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      HUGGINGFACE_TOKEN: ${HUGGINGFACE_TOKEN:-}
+      GENERATION_SERVICE_URL: ${GENERATION_SERVICE_URL:-}
+      ANIMATION_PROVIDER: ${ANIMATION_PROVIDER:-}
+      ANIMATION_SERVICE_URL: ${ANIMATION_SERVICE_URL:-}
+      OCR_PROVIDER: ${OCR_PROVIDER:-}
+      OCR_SERVICE_URL: ${OCR_SERVICE_URL:-}
+      USE_GPU: ${USE_GPU:-false}
     volumes:
       - api-data:/app/data
+      - models-flux:/models/flux
+      - models-liveportrait:/models/liveportrait
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # Fase 3 — worker de IA: consome generation:jobs/animation:jobs do Redis.
+  # Mesma imagem da API; pesos de modelo (quando locais) em /models/*.
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["npx", "tsx", "services/queue/src/worker.ts"]
+    environment:
+      # Hook de conclusão (saveAsAvatar) roda neste processo e grava no
+      # mesmo store.json da API — por isso DATA_DIR + volume compartilhado.
+      DATA_DIR: /app/data
+      REDIS_URL: redis://redis:6379
+      GENERATION_PROVIDER: ${GENERATION_PROVIDER:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      HUGGINGFACE_TOKEN: ${HUGGINGFACE_TOKEN:-}
+      GENERATION_SERVICE_URL: ${GENERATION_SERVICE_URL:-}
+      ANIMATION_PROVIDER: ${ANIMATION_PROVIDER:-}
+      ANIMATION_SERVICE_URL: ${ANIMATION_SERVICE_URL:-}
+      USE_GPU: ${USE_GPU:-false}
+    volumes:
+      - api-data:/app/data
+      - models-flux:/models/flux
+      - models-liveportrait:/models/liveportrait
+    depends_on:
       redis:
         condition: service_healthy
 
@@ -91,3 +135,5 @@ volumes:
   pgdata:
   redisdata:
   web-node-modules:
+  models-flux:
+  models-liveportrait:

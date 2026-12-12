@@ -4,10 +4,18 @@ import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { config } from './config';
 import { createApiRouter } from './routes';
+import { buildAiServices } from './ai-services';
+import { createAiRouter } from './ai-routes';
 
 export function createApp(): express.Express {
   const app = express();
   app.disable('x-powered-by');
+
+  // Fase 3: rotas de IA antes do parser global — elas próprias
+  // sobem o limite (base64 de mídia) apenas no router de IA.
+  const aiServices = buildAiServices();
+  app.use('/api', createAiRouter(aiServices));
+
   app.use(express.json({ limit: '256kb' }));
 
   if (config.corsOrigin) {

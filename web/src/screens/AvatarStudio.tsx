@@ -6,6 +6,7 @@ import { AvatarStage } from '../avatar/AvatarStage';
 import { useApp } from '../state/AppState';
 import { Badge, Button, Card, ColorField, Notice, Segmented, SelectField, Slider, TextArea, TextField } from '../ui/controls';
 import { useVoices } from '../voice/useVoices';
+import { AiLab } from './AiLab';
 
 const SKIN_PRESETS = ['#f2d3bb', '#e3b596', '#cf9a74', '#b9835d', '#96613f', '#6f4429'];
 const HAIR_PRESETS = ['#1d1a17', '#3b2418', '#6b4127', '#a3682c', '#c9a15b', '#8d8d94'];
@@ -399,6 +400,8 @@ export function AvatarStudio(): JSX.Element {
             sobrancelhas e paralaxe de cabeça seguem a mesma pose facial do rig 3D. Não é vídeo gerado nem
             modelo de difusão — e não exige GPU no servidor. Os retratos são ativos originais do projeto.
           </Notice>
+
+          <AiLab onPromptGenerated={(text) => patch({ personality: { ...draft.personality, instructions: text } })} />
         </div>
       </div>
     </>

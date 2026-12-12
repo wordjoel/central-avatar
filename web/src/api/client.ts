@@ -1,9 +1,17 @@
 import type {
+  AnimationJobResponse,
+  AnimationStatusResponse,
   AvatarConfig,
   ChatRequest,
   ChatResponse,
   ConversationRecord,
+  CreateAnimationRequest,
+  CreateGenerationRequest,
+  GenerationJobResponse,
+  GenerationStatusResponse,
   LanguageInfo,
+  OcrRequest,
+  OcrResponse,
   PipelineOverview,
   ProviderStatus,
   RendererOverview,
@@ -68,6 +76,20 @@ export const api = {
 
   chat: (payload: ChatRequest) =>
     request<ChatResponse>('/chat', { method: 'POST', body: JSON.stringify(payload) }),
+
+  /** Fase 3 — serviços de IA (services/). */
+  ai: {
+    generateAvatar: (payload: CreateGenerationRequest) =>
+      request<GenerationJobResponse>('/generation/avatar', { method: 'POST', body: JSON.stringify(payload) }),
+    generationStatus: (jobId: string) =>
+      request<GenerationStatusResponse>(`/generation/status/${jobId}`),
+    animateLipSync: (payload: CreateAnimationRequest) =>
+      request<AnimationJobResponse>('/animation/lip-sync', { method: 'POST', body: JSON.stringify(payload) }),
+    animationStatus: (jobId: string) =>
+      request<AnimationStatusResponse>(`/animation/status/${jobId}`),
+    ocr: (payload: OcrRequest) =>
+      request<OcrResponse>('/vision/ocr', { method: 'POST', body: JSON.stringify(payload) }),
+  },
 
   conversations: {
     list: () =>

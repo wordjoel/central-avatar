@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { AvatarConfig, ChatMessage, ConversationRecord, LanguageCode } from '../../shared/types';
 import { config } from './config';
@@ -11,6 +11,7 @@ export interface StoreData {
 }
 
 let cache: StoreData | null = null;
+let cacheMtimeMs = 0;
 let writeChain: Promise<void> = Promise.resolve();
 
 function storeFile(): string {
@@ -24,23 +25,53 @@ async function persist(data: StoreData): Promise<void> {
     await mkdir(config.dataDir, { recursive: true });
     await writeFile(tmp, JSON.stringify(data, null, 2), 'utf8');
     await rename(tmp, file);
+    try {
+      cacheMtimeMs = (await stat(file)).mtimeMs;
+    } catch {
+      cacheMtimeMs = 0;
+    }
   });
   await writeChain;
 }
 
-async function load(): Promise<StoreData> {
-  if (cache) return cache;
-  const file = storeFile();
-  if (!existsSync(file)) {
-    cache = { avatars: seedAvatars(), conversations: [] };
-    await persist(cache);
-    return cache;
-  }
+async function readStoreFile(file: string): Promise<StoreData> {
   const parsed = JSON.parse(await readFile(file, 'utf8')) as Partial<StoreData>;
-  cache = {
+  return {
     avatars: Array.isArray(parsed.avatars) && parsed.avatars.length > 0 ? parsed.avatars : seedAvatars(),
     conversations: Array.isArray(parsed.conversations) ? parsed.conversations : [],
   };
+}
+
+async function load(): Promise<StoreData> {
+  const file = storeFile();
+  if (cache && existsSync(file)) {
+    // Outro processo (worker de IA) pode ter gravado no mesmo store.json:
+    // se o mtime mudou, relê do disco em vez de servir o cache antigo.
+    // Limite conhecido: escritas simultâneas entre processos ainda podem
+    // se sobrescrever (read-modify-write sem lock) — migrar p/ PostgreSQL.
+    try {
+      const { mtimeMs } = await stat(file);
+      if (mtimeMs !== cacheMtimeMs) {
+        cache = await readStoreFile(file);
+        cacheMtimeMs = mtimeMs;
+      }
+    } catch {
+      // arquivo sumiu no meio da leitura; mantém o cache atual
+    }
+    return cache;
+  }
+  if (!existsSync(file)) {
+    cache = { avatars: seedAvatars(), conversations: [] };
+    cacheMtimeMs = 0;
+    await persist(cache);
+    return cache;
+  }
+  cache = await readStoreFile(file);
+  try {
+    cacheMtimeMs = (await stat(file)).mtimeMs;
+  } catch {
+    cacheMtimeMs = 0;
+  }
   return cache;
 }
 

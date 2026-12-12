@@ -49,6 +49,16 @@ function portrait(value: unknown, fallback: PortraitRef | null): PortraitRef | n
   return preset ? { presetId: preset.id, src: preset.src } : fallback;
 }
 
+/** Imagem gerada (Fase 3): só URL http(s) ou data URI de imagem, com teto de tamanho. */
+function generatedImage(value: unknown, fallback: string | null): string | null {
+  if (value === null) return null;
+  if (typeof value !== 'string') return fallback;
+  const ok =
+    (value.startsWith('https://') || value.startsWith('http://') || value.startsWith('data:image/')) &&
+    value.length <= 2_000_000;
+  return ok ? value : fallback;
+}
+
 function text(value: unknown, fallback: string, maxLength: number): string {
   if (typeof value !== 'string') return fallback;
   const trimmed = value.trim();
@@ -134,6 +144,7 @@ export function normalizeAvatarInput(input: unknown, existing?: AvatarConfig): A
       },
       accessory: pickEnum(appearance.accessory, ACCESSORIES, base.appearance.accessory),
       portrait: portrait(appearance.portrait, base.appearance.portrait),
+      generatedImageUrl: generatedImage(appearance.generatedImageUrl, base.appearance.generatedImageUrl ?? null),
     },
     personality: {
       role: text(personality.role, base.personality.role, 60),

@@ -26,6 +26,12 @@ export const API_ROUTES = {
   conversations: '/conversations',
   adminOverview: '/admin/overview',
   adminConversations: '/admin/conversations',
+  /** Fase 3 — serviços de IA (services/). */
+  generationAvatar: '/generation/avatar',
+  generationStatus: '/generation/status',
+  animationLipSync: '/animation/lip-sync',
+  animationStatus: '/animation/status',
+  visionOcr: '/vision/ocr',
 } as const;
 
 export interface ApiErrorBody {
@@ -52,42 +58,70 @@ export interface ClearConversationsResponse {
   removed: number;
 }
 
-// ── Contratos da Fase 3 (serviços de IA) — tipos apenas, sem implementação ────
+// ── Contratos dos serviços de IA (Fase 3) ────────────────────────────────────
+// Rotas reais: POST /generation/avatar, GET /generation/status/:jobId,
+// POST /animation/lip-sync, GET /animation/status/:jobId, POST /vision/ocr.
 
-export interface GenerateAvatarRequest {
+export type AiJobStatus = 'queued' | 'processing' | 'completed' | 'failed';
+
+export interface CreateGenerationRequest {
   prompt: string;
-  /** URL/caminho de imagem de referência opcional (retrato). */
-  referenceImage?: string;
+  /** Imagem de referência: URL http(s) ou data URI base64 (≤10MB). */
+  reference?: string;
+  negativePrompt?: string;
+  guidanceScale?: number;
+  numInferenceSteps?: number;
   width?: number;
   height?: number;
+  /** Se true, ao concluir o job um avatar é criado no servidor com a imagem gerada. */
+  saveAsAvatar?: boolean;
+  avatarName?: string;
 }
 
-export interface GenerateAvatarResponse {
-  /** Id do trabalho; Fase 3 define fila/polling ou retorno síncrono. */
+export interface GenerationJobResponse {
   jobId: string;
-  status: 'queued' | 'processing' | 'completed' | 'failed';
+  status: AiJobStatus;
+}
+
+export interface GenerationStatusResponse {
+  jobId: string;
+  status: AiJobStatus;
   imageUrl?: string;
+  error?: string;
 }
 
-export interface AnimateAvatarRequest {
-  avatarId: string;
-  /** Áudio (URL, data URI ou caminho do serviço de animação). */
-  audioUrl: string;
-  renderer?: 'remote';
+export interface CreateAnimationRequest {
+  /** Áudio base64 (data URI ou cru, ≤10MB decodificado). */
+  audioBase64: string;
+  /** Imagem base do avatar: URL ou data URI. */
+  imageUrl: string;
 }
 
-export interface AnimateAvatarResponse {
+export interface AnimationJobResponse {
   jobId: string;
-  status: 'queued' | 'processing' | 'completed' | 'failed';
+  status: AiJobStatus;
+}
+
+export interface AnimationStatusResponse {
+  jobId: string;
+  status: AiJobStatus;
   videoUrl?: string;
+  error?: string;
 }
 
 export interface OcrRequest {
-  imageUrl: string;
+  /** Imagem base64 (data URI ou cru, ≤10MB decodificado). */
+  imageBase64: string;
   language?: string;
 }
 
-export interface OcrResponse {
+export interface OcrResult {
   text: string;
-  blocks: Array<{ text: string; confidence: number; bbox: [number, number, number, number] }>;
+  confidence: number;
+  /** [x, y, w, h] — origem e tamanho da caixa detectada. */
+  bbox: [number, number, number, number];
+}
+
+export interface OcrResponse {
+  texts: OcrResult[];
 }
