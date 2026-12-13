@@ -7,6 +7,7 @@ import { useApp } from '../state/AppState';
 import { Badge, Button, Card, ColorField, Notice, Segmented, SelectField, Slider, TextArea, TextField } from '../ui/controls';
 import { useVoices } from '../voice/useVoices';
 import { AiLab } from './AiLab';
+import { AssistantPanel } from './AssistantPanel';
 
 const SKIN_PRESETS = ['#f2d3bb', '#e3b596', '#cf9a74', '#b9835d', '#96613f', '#6f4429'];
 const HAIR_PRESETS = ['#1d1a17', '#3b2418', '#6b4127', '#a3682c', '#c9a15b', '#8d8d94'];
@@ -57,7 +58,7 @@ const TONE_OPTIONS: Array<{ value: PersonalityTone; label: string }> = [
 ];
 
 export function AvatarStudio(): JSX.Element {
-  const { selected, saveAvatar, createAvatar, removeAvatar, setError } = useApp();
+  const { selected, saveAvatar, createAvatar, removeAvatar, setError, refresh } = useApp();
   const [draft, setDraft] = useState<AvatarConfig | null>(selected);
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
@@ -402,6 +403,8 @@ export function AvatarStudio(): JSX.Element {
           </Notice>
 
           <AiLab onPromptGenerated={(text) => patch({ personality: { ...draft.personality, instructions: text } })} />
+
+          <AssistantPanel onAvatarCreated={() => void refresh()} />
         </div>
       </div>
     </>

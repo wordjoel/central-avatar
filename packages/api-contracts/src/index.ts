@@ -125,3 +125,28 @@ export interface OcrResult {
 export interface OcrResponse {
   texts: OcrResult[];
 }
+
+// ── Contratos dos agentes/orquestrador (Fase 4) ─────────────────────────────
+
+export interface OrchestrateRequest {
+  /** Comando em linguagem natural (ex.: "Crie uma concierge de farmácia de 30 anos e faça-a dizer 'Bem-vindo'"). */
+  command: string;
+  /** Sessão de memória curta (mantém o último avatar entre turnos). */
+  sessionId?: string;
+}
+
+export interface OrchestrateResult {
+  avatarId?: string;
+  imageUrl?: string;
+  videoUrl?: string;
+  speech?: string;
+  steps: string[];
+  sessionId: string;
+}
+
+/** Evento SSE de POST /api/agents/orchestrate. */
+export type OrchestrateEvent =
+  | { type: 'reasoning'; message: string }
+  | { type: 'step'; tool: string; status: 'started' | 'completed' | 'failed'; message: string }
+  | { type: 'result'; data: OrchestrateResult }
+  | { type: 'error'; message: string };

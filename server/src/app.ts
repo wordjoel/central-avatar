@@ -6,6 +6,7 @@ import { config } from './config';
 import { createApiRouter } from './routes';
 import { buildAiServices } from './ai-services';
 import { createAiRouter } from './ai-routes';
+import { createAgentsRouter } from './agents-routes';
 
 export function createApp(): express.Express {
   const app = express();
@@ -15,6 +16,9 @@ export function createApp(): express.Express {
   // sobem o limite (base64 de mídia) apenas no router de IA.
   const aiServices = buildAiServices();
   app.use('/api', createAiRouter(aiServices));
+
+  // Fase 4: orquestrador de agentes (SSE) — parser próprio e pequeno.
+  app.use('/api', createAgentsRouter());
 
   app.use(express.json({ limit: '256kb' }));
 

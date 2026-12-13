@@ -1,0 +1,15 @@
+{
+  "name": "central-on-avatar-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Servidor MCP (Streamable HTTP) do Central ON Avatar — interface pública para LLMs externos controlarem o Estúdio.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx server/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.17.5",
+    "express": "^4.19.2",
+    "zod": "3.25.76"
+  }
+}

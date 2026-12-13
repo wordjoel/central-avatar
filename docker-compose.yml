@@ -60,6 +60,12 @@ services:
       OCR_PROVIDER: ${OCR_PROVIDER:-}
       OCR_SERVICE_URL: ${OCR_SERVICE_URL:-}
       USE_GPU: ${USE_GPU:-false}
+      # Fase 4 — TTS do orquestrador (vazio = desligado) + API chama a si mesma
+      TTS_PROVIDER: ${TTS_PROVIDER:-}
+      TTS_SERVICE_URL: ${TTS_SERVICE_URL:-}
+      TTS_VOICE: ${TTS_VOICE:-}
+      EDGE_TTS_PYTHON: ${EDGE_TTS_PYTHON:-python}
+      INTERNAL_API_URL: http://127.0.0.1:3001/api
     volumes:
       - api-data:/app/data
       - models-flux:/models/flux
@@ -69,6 +75,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      tts:
+        condition: service_started
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -129,6 +137,58 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Fase 4 — servidor MCP (Streamable HTTP, stateless). Mesma imagem da API.
+  # Autenticação: defina MCP_API_KEY para exigir x-api-key em /mcp.
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["npx", "tsx", "mcp/server/index.ts"]
+    ports:
+      - "${MCP_PORT:-3002}:3002"
+    environment:
+      MCP_PORT: "3002"
+      MCP_API_KEY: ${MCP_API_KEY:-}
+      INTERNAL_API_URL: http://api:3001/api
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # Fase 4 — sidecar de TTS (edge-tts). Sem porta no host: só a API fala com ele.
+  tts:
+    build:
+      context: .
+      dockerfile: services/tts/Dockerfile.tts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # Fase 4 — FLUX local opcional: docker compose --profile gpu up -d flux
+  # Exige pesos em ./models/flux (bash scripts/download-models.sh) + GPU/driver
+  # compatíveis (driver >=535). Geração via GENERATION_PROVIDER=sidecar.
+  flux:
+    profiles: ["gpu"]
+    build:
+      context: .
+      dockerfile: services/generation/Dockerfile.flux
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      FLUX_MODEL_PATH: /models/flux
+      FLUX_OFFLOAD: ${FLUX_OFFLOAD:-1}
+    ports:
+      - "${FLUX_PORT:-8188}:8188"
+    volumes:
+      - ./models/flux:/models/flux
 
 volumes:
   api-data:

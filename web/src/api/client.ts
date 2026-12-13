@@ -12,6 +12,8 @@ import type {
   LanguageInfo,
   OcrRequest,
   OcrResponse,
+  OrchestrateEvent,
+  OrchestrateRequest,
   PipelineOverview,
   ProviderStatus,
   RendererOverview,
@@ -89,6 +91,50 @@ export const api = {
       request<AnimationStatusResponse>(`/animation/status/${jobId}`),
     ocr: (payload: OcrRequest) =>
       request<OcrResponse>('/vision/ocr', { method: 'POST', body: JSON.stringify(payload) }),
+  },
+
+  /** Fase 4 — orquestrador de agentes via SSE (POST /agents/orchestrate). */
+  agents: {
+    orchestrate: async (
+      payload: OrchestrateRequest,
+      onEvent: (event: OrchestrateEvent) => void,
+      signal?: AbortSignal,
+    ): Promise<void> => {
+      let response: Response;
+      try {
+        response = await fetch('/api/agents/orchestrate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal,
+        });
+      } catch {
+        throw new ApiError('Não foi possível falar com o orquestrador de agentes.', 0, 'network_error');
+      }
+      if (!response.ok || !response.body) {
+        const text = await response.text().catch(() => '');
+        const payloadBody = text ? (JSON.parse(text) as { error?: { code?: string; message?: string } }) : null;
+        throw new ApiError(
+          payloadBody?.error?.message ?? `Falha ao iniciar a orquestração (HTTP ${response.status}).`,
+          response.status,
+          payloadBody?.error?.code ?? 'request_failed',
+        );
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const chunks = buffer.split('\n\n');
+        buffer = chunks.pop() ?? '';
+        for (const chunk of chunks) {
+          const line = chunk.split('\n').find((entry) => entry.startsWith('data: '));
+          if (line) onEvent(JSON.parse(line.slice(6)) as OrchestrateEvent);
+        }
+      }
+    },
   },
 
   conversations: {

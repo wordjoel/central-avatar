@@ -1,0 +1,10 @@
+# Sidecar de TTS (Fase 4): edge-tts (vozes neurais Microsoft) atrás de HTTP simples.
+FROM python:3.11-slim
+
+WORKDIR /app
+RUN pip install --no-cache-dir "edge-tts>=7.0,<8"
+
+COPY services/tts/sidecar.py /app/sidecar.py
+
+EXPOSE 8010
+CMD ["python", "sidecar.py"]

@@ -51,7 +51,14 @@ export const config = {
     ocrProvider: str('OCR_PROVIDER'),
     ocrServiceUrl: str('OCR_SERVICE_URL'),
     useGpu: str('USE_GPU', 'false').toLowerCase() === 'true',
+    /** Fase 4 — TTS do orquestrador de agentes (vazio = desligado). */
+    ttsProvider: str('TTS_PROVIDER'),
+    ttsServiceUrl: str('TTS_SERVICE_URL').replace(/\/+$/, ''),
+    ttsVoice: str('TTS_VOICE'),
+    edgeTtsPython: str('EDGE_TTS_PYTHON', 'python'),
   },
+  /** Fase 4 — base da própria API para chamadas internas (MCP/orquestrador). */
+  internalApiUrl: str('INTERNAL_API_URL').replace(/\/+$/, ''),
   app: {
     name: 'Central ON Avatar',
     version: '0.1.0',

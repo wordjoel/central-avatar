@@ -134,14 +134,16 @@ export function createGenerationProvider(env: GenerationEnv): GenerationProvider
     }
     return new HuggingFaceGenerationProvider(token);
   }
-  if (mode === 'http') {
+  if (mode === 'http' || mode === 'sidecar') {
     if (!env.GENERATION_SERVICE_URL) {
-      return new DisabledGenerationProvider('GENERATION_PROVIDER=http, mas GENERATION_SERVICE_URL não está definido no servidor.');
+      return new DisabledGenerationProvider(
+        `GENERATION_PROVIDER=${mode}, mas GENERATION_SERVICE_URL não está definido no servidor (ex.: http://flux:8188/generate).`,
+      );
     }
     return new HttpGenerationProvider(env.GENERATION_SERVICE_URL);
   }
   return new DisabledGenerationProvider(
-    'Provedor de geração não configurado: defina GENERATION_PROVIDER=mock|huggingface|http no servidor.',
+    'Provedor de geração não configurado: defina GENERATION_PROVIDER=mock|huggingface|http|sidecar no servidor.',
   );
 }
 
